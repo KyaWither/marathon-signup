@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadpoles Road2Doom: Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0e0f12; --surface:#17191f; --surface2:#20232c; --line:#2d313c;
+  --text:#f2f3f7; --muted:#9aa0b0; --accent:#6aabf1;
+  --good:#46f27a; --bad:#ff4d4d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 70% -10%,#262a3a66,transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.45;padding-bottom:110px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{padding:38px 0 6px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:0;font-size:clamp(56px,13vw,140px);letter-spacing:-.01em}
+h1 small{display:block;font-size:.78em;-webkit-text-stroke:2px #fff;color:transparent;letter-spacing:.01em}
+.sub{color:var(--muted);max-width:640px;margin:14px 0 0;font-size:16px}
+.tabs{position:sticky;top:0;z-index:15;padding:10px 0;margin-top:18px;background:linear-gradient(var(--bg) 75%,transparent)}
+.tabs .wrap{display:flex;gap:8px}
+.tab{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font:700 14px Inter;cursor:pointer}
+.tab[aria-selected=true]{background:var(--text);color:#0e0f12;border-color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 18px;font-size:13px;color:var(--muted)}
+.lg{display:flex;align-items:center;gap:8px}
+.lg i{width:16px;height:22px;border-radius:3px;background:#2a2d37;display:inline-block}
+.lg i.approve{box-shadow:0 0 0 1px #46f27a99,0 0 10px 2px #46f27a99}
+.lg i.skip{box-shadow:0 0 0 1px #ff4d4d99,0 0 10px 2px #ff4d4d99}
+.banner{background:var(--surface);border:1px dashed #d8b64a;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);margin:10px 0}
+.hello{color:var(--accent);font-size:13px;font-weight:600;margin:0 0 10px;min-height:18px}
+/* poster grid */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 22px;padding:14px 8px 10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:20px 14px}}
+.tile{background:none;border:0;padding:0;color:var(--text);font:inherit;cursor:pointer;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.pw{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#262a36,#14161b);transition:transform .15s,outline-color .15s}
+.pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pw .ft{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;font-family:Anton;text-transform:uppercase;font-size:18px;line-height:1;color:#dfe2ee}
+.tile .glow{border-radius:6px}
+.tile.approve .pw{box-shadow:0 0 0 1px #46f27aaa,0 0 24px 5px #46f27a88}
+.tile.skip .pw{box-shadow:0 0 0 1px #ff4d4daa,0 0 24px 5px #ff4d4d88}
+.tile:hover .pw,.tile:focus-visible .pw{transform:translateY(-3px)}
+.tile:focus-visible{outline:none}
+.tile:focus-visible .pw{outline:3px solid var(--accent);outline-offset:3px}
+.tile.on .pw{outline:4px solid #fff;outline-offset:3px}
+.chk{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#fff;color:#0e0f12;font-weight:900;font-size:17px;display:none;align-items:center;justify-content:center;z-index:2;box-shadow:0 2px 8px #000a}
+.tile.on .chk{display:flex}
+.cnt{position:absolute;left:6px;bottom:6px;background:#000c;border:1px solid #ffffff33;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;z-index:2}
+.nm{margin-top:11px;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--text);min-height:31px}
+.stamp{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.stamp.approve{color:var(--good)}.stamp.skip{color:var(--bad)}
+/* who's in */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{font-family:Anton;font-size:30px;font-weight:400;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:600 13px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:#0a1424;border-color:var(--accent)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:62px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.row .th{aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:linear-gradient(160deg,#262a36,#14161b);position:relative}
+.row .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row.approve .th{box-shadow:0 0 0 1px #46f27a99,0 0 12px 2px #46f27a66}
+.row.skip .th{box-shadow:0 0 0 1px #ff4d4d99,0 0 12px 2px #ff4d4d66}
+.row h3{margin:0;font-size:16px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .n{background:var(--text);color:#0e0f12;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800}
+.row .n.zero{background:var(--surface2);color:var(--muted)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nmchip{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+.nobody{color:var(--muted);font-size:13px;margin-top:6px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.person h3{margin:0 0 8px;font-size:17px}
+.person .picks{display:flex;flex-wrap:wrap;gap:6px}
+.pick{border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;background:var(--surface2);border:1px solid var(--line)}
+.pick.approve{border-color:#46f27a99}.pick.skip{border-color:#ff4d4d99}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#101116ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px;align-items:center}
+.bar input{flex:1;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 16px Inter}
+.bar input:focus{outline:2px solid var(--accent);border-color:transparent}
+.bar .c{color:var(--muted);font-size:13px;white-space:nowrap}
+.btn{background:#fff;color:#0e0f12;border:0;border-radius:12px;padding:12px 22px;font:800 15px Inter;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:not(:disabled):hover{filter:brightness(.92)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#fff;color:#0e0f12;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:40;display:none;box-shadow:0 10px 30px #000a;max-width:92vw;text-align:center}
+.toast a{color:#0b4fa8;cursor:pointer;text-decoration:underline;margin-left:8px}
+.toast.err{background:#ffd9d9}
+footer{color:var(--muted);font-size:12px;padding:30px 0 10px}
+@media(max-width:560px){.bar .c{display:none}.btn{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Tadpoles<small>Road2Doom</small></h1>
+  <p class="sub">Pick everything you want to watch with the group, put your name in, and hit submit. You can come back and change your picks any time by using the same name.</p>
+</div></header>
+<div class="tabs" role="tablist"><div class="wrap">
+  <button class="tab" role="tab" id="tabSign" aria-selected="true">Sign up</button>
+  <button class="tab" role="tab" id="tabWho" aria-selected="false">Who's in</button>
+</div></div>
+
+<main class="wrap">
+  <div class="banner" id="demo" hidden>Test mode: picks are only saved in this browser until the shared signup list is connected.</div>
+
+  <section id="viewSign">
+    <div class="legend">
+      <span class="lg"><i class="approve"></i> Green glow: Kya's stamp of approval</span>
+      <span class="lg"><i class="skip"></i> Red glow: Kya disapproves</span>
+      <span class="lg"><i></i> No glow: no opinion</span>
+    </div>
+    <p class="hello" id="hello"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="viewWho" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <button class="chip" data-v="title" aria-pressed="true">By title</button>
+      <button class="chip" data-v="person" aria-pressed="false">By person</button>
+      <button class="chip" id="copyBtn" aria-pressed="false">Copy list</button>
+      <button class="chip" id="refreshBtn" aria-pressed="false">Refresh</button>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+</main>
+
+<div class="bar" id="bar"><div class="wrap">
+  <input id="name" type="text" maxlength="30" placeholder="Your name" autocomplete="given-name" aria-label="Your name">
+  <span class="c" id="count">0 picked</span>
+  <button class="btn" id="submit" disabled>Submit</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ====== SETTINGS ======
+const TMDB_KEY = '1de4d174fd29a837a9dd0195ec321801';
+const SUPABASE_URL = 'https://eslyygjaazyqdcrllaob.supabase.co';   // e.g. https://abcdxyz.supabase.co
+const SUPABASE_KEY = 'sb_publishable_BX-wERxzgWItFyqK379zNg_vQ4olM3t';   // the public "anon" or "publishable" key
+const IMG = 'https://image.tmdb.org/t/p/';
+
+// ====== THE LIST (poster order). s = Kya's glow: approve | skip | none ======
+const TITLES = [
+  {t:'Logan', y:2017, k:'movie', s:'none'},
+  {t:'Deadpool & Wolverine', y:2024, k:'movie', s:'approve'},
+  {t:'Ant-Man and the Wasp: Quantumania', y:2023, k:'movie', s:'approve'},
+  {t:'Hawkeye', y:2021, k:'tv', s:'none', hint:'Clint Barton'},
+  {t:'Black Panther: Wakanda Forever', y:2022, k:'movie', s:'approve'},
+  {t:'Echo', y:2024, k:'tv', s:'skip', hint:'Maya Lopez'},
+  {t:'She-Hulk: Attorney at Law', y:2022, k:'tv', s:'none'},
+  {t:'Ironheart', y:2025, k:'tv', s:'none', hint:'Riri'},
+  {t:'Wonder Man', y:2026, k:'tv', s:'none', hint:'Simon Williams'},
+  {t:'Marvel Zombies', y:2025, k:'tv', s:'none'},
+  {t:'Thor: Love and Thunder', y:2022, k:'movie', s:'approve'},
+  {t:'Werewolf By Night', y:2022, k:'movie', s:'none'},
+  {t:'Guardians of the Galaxy Vol. 3', y:2023, k:'movie', s:'approve'},
+  {t:'Secret Invasion', y:2023, k:'tv', s:'skip', hint:'Skrull'},
+  {t:'Loki Season 2', y:2023, k:'tv', s:'approve', q:'Loki', season:2, hint:'Loki'},
+  {t:'Captain America: Brave New World', y:2025, k:'movie', s:'approve'},
+  {t:'Thunderbolts*', y:2025, k:'movie', s:'approve', q:'Thunderbolts'},
+  {t:'The Fantastic Four: First Steps', y:2025, k:'movie', s:'approve'},
+  {t:'The Punisher: One Last Kill', y:2026, k:'movie', s:'none', imdb:'tt36042156'},
+  {t:'Spider-Man: Brand New Day', y:2026, k:'movie', s:'approve'},
+];
+const STAMP = {approve:'Kya approved', skip:'Kya disapproves', none:''};
+
+// ====== helpers ======
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lc = s => String(s||'').trim().toLowerCase();
+const cleanName = s => String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
+const byTitle = Object.fromEntries(TITLES.map(x=>[x.t,x]));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+
+// ====== posters (TMDB) ======
+const POSTER_KEY='road2doom-posters-v1';
+const POSTERS = store.get(POSTER_KEY,{});
+for (const k of Object.keys(POSTERS)) if(!POSTERS[k]) delete POSTERS[k];
+const TM='https://api.themoviedb.org/3';
+const norm = s => String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function tget(path){
+  const r = await fetch(`${TM}${path}${path.includes('?')?'&':'?'}api_key=${TMDB_KEY}`);
+  if(!r.ok) throw new Error('TMDB '+r.status);
+  return r.json();
+}
+async function findPoster(it){
+  if (it.imdb){
+    const f = await tget(`/find/${it.imdb}?external_source=imdb_id`);
+    const h=[...(f.movie_results||[]),...(f.tv_results||[])].find(x=>x.poster_path);
+    return h?h.poster_path:'';
+  }
+  const isTv = it.k==='tv', q = it.q||it.t;
+  const yr = `&${isTv?'first_air_date_year':'year'}=${it.y}`;
+  for (const extra of [yr,'']){
+    const res=(await tget(`/search/${isTv?'tv':'movie'}?query=${encodeURIComponent(q)}${extra}`)).results.filter(x=>x.poster_path);
+    let hit = res.find(x=>norm(x.title||x.name)===norm(q) && (!it.hint || (x.overview||'').toLowerCase().includes(it.hint.toLowerCase())))
+           || res.find(x=>it.hint && (x.overview||'').toLowerCase().includes(it.hint.toLowerCase()))
+           || res.find(x=>norm(x.title||x.name)===norm(q))
+           || res[0];
+    if(!hit) continue;
+    if(isTv && it.season){ try{ const s=await tget(`/tv/${hit.id}/season/${it.season}`); if(s.poster_path) return s.poster_path; }catch(e){} }
+    return hit.poster_path;
+  }
+  return '';
+}
+async function loadPosters(){
+  if(!TMDB_KEY) return;
+  const miss = store.get(POSTER_KEY+'-miss',{});
+  const queue = TITLES.filter(x=>!(x.t in POSTERS) && !miss[x.t]);
+  async function worker(){
+    while(queue.length){
+      const it=queue.shift();
+      try{ const p=await findPoster(it); if(p) POSTERS[it.t]=p; else miss[it.t]=1; }
+      catch(e){ console.warn('poster failed',it.t,e); }
+    }
+  }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  store.set(POSTER_KEY,POSTERS); store.set(POSTER_KEY+'-miss',miss);
+  renderAll();
+}
+const posterImg = (t,size,alt) => POSTERS[t] ? `<img loading="lazy" src="${IMG}${size}${POSTERS[t]}" alt="${esc(alt||t)} poster" onerror="this.remove()">` : '';
+
+// ====== shared signup storage (Supabase) with a local test mode ======
+const LIVE = !!(SUPABASE_URL && SUPABASE_KEY && !SUPABASE_URL.startsWith('__'));
+function sbHeaders(){
+  const h={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
+  if(!SUPABASE_KEY.startsWith('sb_')) h['Authorization']='Bearer '+SUPABASE_KEY;
+  return h;
+}
+async function fetchSignups(){
+  if(!LIVE) return store.get('road2doom-demo',[]);
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/signups?select=name,title,created_at&order=created_at.asc&limit=5000`,{headers:sbHeaders()});
+  if(!r.ok) throw new Error('load '+r.status);
+  return r.json();
+}
+async function saveSignup(name,titles){
+  if(!LIVE){
+    let rows=store.get('road2doom-demo',[]).filter(x=>lc(x.name)!==lc(name));
+    titles.forEach(t=>rows.push({name,title:t,created_at:new Date().toISOString()}));
+    store.set('road2doom-demo',rows); return;
+  }
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_signup`,{method:'POST',headers:sbHeaders(),body:JSON.stringify({p_name:name,p_titles:titles})});
+  if(!r.ok) throw new Error('save '+r.status);
+}
+
+// ====== state ======
+let rows=[];            // [{name,title}]
+let selected=new Set();
+let dirty=false;        // has the user touched the posters since typing the name
+let view='title';
+let tab='sign';
+
+function existingFor(name){ const n=lc(name); return n? rows.filter(r=>lc(r.name)===n):[]; }
+function groupByTitle(){
+  const m=Object.fromEntries(TITLES.map(x=>[x.t,[]]));
+  rows.forEach(r=>{ if(!m[r.title]) m[r.title]=[]; if(!m[r.title].some(n=>lc(n)===lc(r.name))) m[r.title].push(r.name); });
+  return m;
+}
+function groupByPerson(){
+  const m=new Map();
+  rows.forEach(r=>{ const k=lc(r.name); if(!m.has(k)) m.set(k,{name:r.name,titles:[]}); m.get(k).titles.push(r.title); });
+  return [...m.values()];
+}
+
+// ====== render ======
+function renderGrid(){
+  const g=groupByTitle();
+  $('grid').innerHTML=TITLES.map(x=>{
+    const n=(g[x.t]||[]).length;
+    return `<button class="tile ${x.s} ${selected.has(x.t)?'on':''}" data-t="${esc(x.t)}" aria-pressed="${selected.has(x.t)}" aria-label="${esc(x.t)}${STAMP[x.s]?', '+STAMP[x.s]:''}">
+      <div class="pw">${posterImg(x.t,'w342')}${POSTERS[x.t]?'':`<div class="ft">${esc(x.t)}</div>`}<div class="chk">✓</div>${n?`<div class="cnt">${n} in</div>`:''}</div>
+      <div class="nm">${esc(x.t)}</div>${STAMP[x.s]?`<div class="stamp ${x.s}">${STAMP[x.s]}</div>`:''}</button>`;
+  }).join('');
+}
+function renderWho(){
+  const people=groupByPerson(), g=groupByTitle();
+  $('stats').innerHTML=`<div class="stat"><b>${people.length}</b><span>${people.length===1?'person':'people'} signed up</span></div>
+    <div class="stat"><b>${rows.length}</b><span>total picks</span></div>
+    <div class="stat"><b>${TITLES.filter(x=>(g[x.t]||[]).length).length}/${TITLES.length}</b><span>titles with takers</span></div>`;
+  if(view==='title'){
+    const order=TITLES.map((x,i)=>({x,i,n:(g[x.t]||[]).length})).sort((a,b)=>b.n-a.n||a.i-b.i);
+    $('rows').className='rows';
+    $('rows').innerHTML=order.map(({x,n})=>`<div class="row ${x.s}">
+      <div class="th">${posterImg(x.t,'w185')}</div>
+      <div><h3>${esc(x.t)} <span class="n ${n?'':'zero'}">${n}</span>${STAMP[x.s]?`<span class="stamp ${x.s}" style="margin:0">${STAMP[x.s]}</span>`:''}</h3>
+      ${n?`<div class="names">${g[x.t].map(nm=>`<span class="nmchip">${esc(nm)}</span>`).join('')}</div>`:`<div class="nobody">Nobody yet</div>`}</div></div>`).join('');
+  } else {
+    $('rows').className='rows pgrid';
+    $('rows').innerHTML=people.length? people.map(p=>`<div class="person"><h3>${esc(p.name)} <span class="n" style="background:var(--surface2);color:var(--muted);border-radius:99px;padding:1px 9px;font-size:12px">${p.titles.length}</span></h3>
+      <div class="picks">${TITLES.filter(x=>p.titles.includes(x.t)).map(x=>`<span class="pick ${x.s}">${esc(x.t)}</span>`).join('')}</div></div>`).join('')
+      : '<div class="nobody">Nobody has signed up yet.</div>';
+  }
+}
+function updateBar(){
+  const name=cleanName($('name').value), ex=existingFor(name);
+  const n=selected.size;
+  $('count').textContent=`${n} picked`;
+  const can = !!name && (n>0 || ex.length>0);
+  $('submit').disabled=!can;
+  $('submit').textContent = (n===0 && ex.length) ? 'Clear my picks' : (ex.length ? 'Update' : 'Submit');
+  $('hello').textContent = ex.length ? (dirty ? `Welcome back, ${ex[0].name}. Submitting will replace your earlier picks.` : `Welcome back, ${ex[0].name}. Your earlier picks are loaded. Change them and hit Update.`) : '';
+}
+function renderAll(){ renderGrid(); renderWho(); updateBar(); }
+
+// ====== events ======
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.tile'); if(!b) return;
+  const t=b.dataset.t; dirty=true;
+  selected.has(t)?selected.delete(t):selected.add(t);
+  b.classList.toggle('on',selected.has(t)); b.setAttribute('aria-pressed',selected.has(t));
+  updateBar();
+});
+$('name').addEventListener('input',()=>{
+  const ex=existingFor(cleanName($('name').value));
+  if(ex.length && !dirty){ selected=new Set(ex.map(r=>r.title).filter(t=>byTitle[t])); renderGrid(); }
+  store.set('road2doom-name',cleanName($('name').value));
+  updateBar();
+});
+function toast(msg,err,linkText,linkFn){
+  const t=$('toast'); t.className='toast'+(err?' err':''); t.textContent=msg;
+  if(linkText){ const a=document.createElement('a'); a.textContent=linkText; a.onclick=()=>{t.style.display='none';linkFn();}; t.appendChild(a); }
+  t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',6000);
+}
+$('submit').addEventListener('click',async()=>{
+  const name=cleanName($('name').value); if(!name) return;
+  const titles=TITLES.map(x=>x.t).filter(t=>selected.has(t));
+  const clearing=titles.length===0;
+  $('submit').disabled=true;
+  try{
+    await saveSignup(name,titles);
+    rows=await fetchSignups(); dirty=false;
+    renderAll();
+    toast(clearing?'Your picks are cleared.':`You're in, ${name}! ${titles.length} pick${titles.length===1?'':'s'} saved.`,false,"See who's in →",()=>setTab('who'));
+  }catch(err){
+    console.warn(err); toast('Could not save. Check your connection and try again.',true);
+    updateBar();
+  }
+});
+function setTab(t){
+  tab=t;
+  $('viewSign').hidden=t!=='sign'; $('viewWho').hidden=t!=='who';
+  $('tabSign').setAttribute('aria-selected',t==='sign'); $('tabWho').setAttribute('aria-selected',t==='who');
+  $('bar').style.display = t==='sign' ? '' : 'none';
+  if(t==='who') renderWho();
+  history.replaceState(null,'',t==='who'?'#whos-in':'#');
+  window.scrollTo({top:0});
+}
+$('tabSign').onclick=()=>setTab('sign'); $('tabWho').onclick=()=>setTab('who');
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+  view=b.dataset.v; document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderWho();
+}));
+$('copyBtn').onclick=async()=>{
+  const g=groupByTitle();
+  const txt=TITLES.map(x=>({x,n:g[x.t]||[]})).sort((a,b)=>b.n.length-a.n.length).map(({x,n})=>`${x.t}: ${n.length?n.join(', '):'nobody yet'}`).join('\n');
+  try{ await navigator.clipboard.writeText(txt); toast('Copied!'); }catch(e){ toast('Copy was blocked by your browser.',true); }
+};
+$('refreshBtn').onclick=async()=>{ try{ rows=await fetchSignups(); renderAll(); toast('Updated.'); }catch(e){ toast('Could not refresh.',true); } };
+
+// ====== start ======
+(async function init(){
+  $('demo').hidden = LIVE;
+  const saved=store.get('road2doom-name',''); if(saved) $('name').value=saved;
+  renderAll();
+  try{ rows=await fetchSignups(); }catch(e){ console.warn(e); toast('Could not load the signup list.',true); }
+  if(saved){ const ex=existingFor(saved); if(ex.length) selected=new Set(ex.map(r=>r.title).filter(t=>byTitle[t])); }
+  renderAll();
+  if(location.hash==='#whos-in') setTab('who');
+  loadPosters();
+  setInterval(async()=>{ if(document.hidden) return; try{ rows=await fetchSignups(); renderGrid(); renderWho(); updateBar(); }catch(e){} },30000);
+})();
+</script>
+</body>
+</html>
